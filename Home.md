@@ -1,8 +1,15 @@
 # OpenPGP JavaScript
 
-## Overview and Goals
+## Abstract
 
-((to be done: a short abstract)
+((to be done: a very short abstract to give an overview and describe the main goals)
+
+## Table of Contents
+
+ * Functionalities
+ * Other JavaScript OpenPGP Implementation
+ * Other OpenSource OpenPGP Implementation
+ * Other pages
 
 ## Functionalities
 
