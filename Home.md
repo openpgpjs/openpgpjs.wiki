@@ -1,6 +1,11 @@
 # OpenPGP JavaScript
 
 ## Overview and Goals
+
+((to be done: a short abstract)
+
+## Functionalities
+
 ### Key Generation
 Things will start to get sticky when we start doing things like key generation...at least from a security standpoint. There are a /lot/ of things that can break a good cryptosystem like PGP due to some oddities of Javascript. We need to be extremely careful when we write this code to make sure it's properly collecting entropy, as well as a few other things. 
 
@@ -20,7 +25,28 @@ My code works for verification, but there are a number of places which I'd like 
 
 ## Other JavaScript OpenPGP Implementation
 
-((to be done))
+* Hanewinkel
+  * Goal: First known OpenPGP JavaScript implementation
+  * URL: http://www.hanewin.net/encrypt/
+* Ryan
+  * Goal: Zimbra plugin
+  * URL: http://fitblip.github.com/JSPGP-Stuffs/pubkey.html
+* Mete0r
+  * Goal: Core library
+  * URL: https://github.com/mete0r/openpgp-js
+* Prometheus
+  * Goal: Google Mail integration
+  * URL: https://github.com/seancolyer/gmail-crypt
+  * Contact: sean@colyer.name
+* gpg4browsers
+  * Goal: Chrome Browser Extension
+  * URL: http://gpg4browsers.recurity.com/
+* Qooxdoo
+  * Goal: Integration into universal javascript framework
+  * URL: http://qooxdoo.org/contrib/project/crypto
+* GPGTools
+  * Goal: Core Library + Mobile Phone GUI
+  * URL: https://github.com/GPGTools/Mobile/wiki/Introduction
 
 ## Other OpenSource OpenPGP Implementation
 
