@@ -6,11 +6,16 @@
 
 ## Table of Contents
 
+ * Visual Overview
  * Functionalities
  * Other JavaScript OpenPGP Implementation
  * Other OpenSource OpenPGP Implementation
  * Other Releated Projects
  * Other pages
+
+## Visual Overview
+
+![Visual Overview](http://cl.ly/3j3q3C0l2k281Q003f16/OpenPGP.js.png)
 
 ## Functionalities
 
