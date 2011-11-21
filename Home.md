@@ -64,6 +64,7 @@ My code works for verification, but there are a number of places which I'd like 
 ## Other Releated Projects
 * [domcrypt](https://github.com/daviddahl/domcrypt) (Firefox extension)
 * [FirePG](http://getfiregpg.org/s/home) (Firefox extension)
+* [CryptoStick](http://www.privacyfoundation.de/crypto_stick/) (Secure private key storage)
 
 ## Other pages
 
