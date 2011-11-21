@@ -9,6 +9,7 @@
  * Functionalities
  * Other JavaScript OpenPGP Implementation
  * Other OpenSource OpenPGP Implementation
+ * Other Releated Projects
  * Other pages
 
 ## Functionalities
@@ -59,6 +60,10 @@ My code works for verification, but there are a number of places which I'd like 
 
 * [GnuPG](http://www.gnupg.org/) (C, most complete OpenPGP implementation)
 * [Crypt-OpenPGP](http://search.cpan.org/dist/Crypt-OpenPGP/) (Perl, most complete OpenPGP implementation besides GPG)
+
+## Other Releated Projects
+* [domcrypt](https://github.com/daviddahl/domcrypt) (Firefox extension)
+* [FirePG](http://getfiregpg.org/s/home) (Firefox extension)
 
 ## Other pages
 
