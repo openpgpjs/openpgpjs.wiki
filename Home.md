@@ -2,7 +2,7 @@
 
 ## Abstract
 
-((to be done: a very short abstract to give an overview and describe the main goals)
+((to be done: a very short abstract to give an overview and describe the main goals - can be taken from the [GPGTools Mobile Project Wiki Page](https://github.com/GPGTools/Mobile/wiki/Introduction))).
 
 ## Table of Contents
 
@@ -65,7 +65,3 @@ My code works for verification, but there are a number of places which I'd like 
 * [domcrypt](https://github.com/daviddahl/domcrypt) (Firefox extension)
 * [FirePG](http://getfiregpg.org/s/home) (Firefox extension)
 * [CryptoStick](http://www.privacyfoundation.de/crypto_stick/) (Secure private key storage)
-
-## Other pages
-
-* [GPGTools Mobile Project](https://github.com/GPGTools/Mobile/wiki/Introduction)
