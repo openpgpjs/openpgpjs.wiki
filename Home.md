@@ -15,7 +15,7 @@
 
 ## Visual Overview
 
-![Visual Overview](http://cl.ly/3j3q3C0l2k281Q003f16/OpenPGP.js.png)
+![Visual Overview](https://github.com/openpgpjs/openpgpjs.github.com/raw/master/images/overview.png)
 
 ## Functionalities
 
