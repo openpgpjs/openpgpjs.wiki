@@ -1,4 +1,4 @@
-# OpenPGP JavaScript
+# OpenPGP.JS
 
 ## Abstract
 
