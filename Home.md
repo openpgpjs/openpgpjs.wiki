@@ -2,7 +2,7 @@
 
 ## Abstract
 
-((to be done: a very short abstract to give an overview and describe the main goals - can be taken from the [GPGTools Mobile Project Wiki Page](https://github.com/GPGTools/Mobile/wiki/Introduction))).
+This project aims to provide an Open Source OpenPGP library in JavaScript so it can be used on virtually every device in every country. It should allow you to sign, encrypt, decrypt, and verify any kind of text - in particular e-mails - as well as managing keys. The idea is to implement all the needed OpenPGP functionality in JavaScript and to reuse it in other projects.
 
 ## Table of Contents
 
