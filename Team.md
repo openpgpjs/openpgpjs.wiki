@@ -10,7 +10,7 @@ It's important for a project to know who's responsible for which part so everyon
     * Quality assurance (Buildbot): Felix?
 * Development
     * UI
-        * HTML5 mobile client (GPGTools): Alex
+        * HTML5 mobile client ([GPGTools](http://www.gpgtools.org/mobile/index.html)): Alex
         * Chrome extension: Felix (GPG4Browsers) and Sean (GMail-crypt)
         * Firefox extension: David
         * Zimbra extension: Ryan
