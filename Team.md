@@ -12,7 +12,7 @@ It's important for a project to know who's responsible for which part so everyon
     * UI
         * HTML5 mobile client ([GPGTools](http://www.gpgtools.org/mobile/index.html)): Alex
         * Chrome extension: Felix (GPG4Browsers) and Sean (GMail-crypt)
-        * Firefox extension: David
+        * Firefox extension: David, John
         * Zimbra extension: Ryan
         * Qooxdoo extension: Bill and Tino
     * Core
