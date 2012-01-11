@@ -2,17 +2,17 @@
 
 ## Table of Contents
 
- * Visual Overview
- * Functionalities
- * Other JavaScript OpenPGP Implementation
- * Other OpenSource OpenPGP Implementation
- * Other Related Projects
+ * <a href="#overview">Visual Overview</a>
+ * <a href="#functionalities">Functionalities</a>
+ * <a href="#impl-js">Other JavaScript OpenPGP Implementation</a>
+ * <a href="#impl-other">Other OpenSource OpenPGP Implementation</a>
+ * <a href="#related-projects">Other Related Projects</a>
 
-## Visual Overview
+##<a name="overview" /> Visual Overview
 
 ![Visual Overview](https://github.com/openpgpjs/openpgpjs.github.com/raw/master/images/overview.png)
 
-## Functionalities
+##<a name="functionalities" /> Functionalities
 
 ### Key Generation
 Things will start to get sticky when we start doing things like key generation...at least from a security standpoint. There are a /lot/ of things that can break a good cryptosystem like PGP due to some oddities of Javascript. We need to be extremely careful when we write this code to make sure it's properly collecting entropy, as well as a few other things. 
@@ -31,7 +31,7 @@ Since RSA is essentially already doing the encryption/decryption, this shouldn't
 ### Optimization
 My code works for verification, but there are a number of places which I'd like to clean it up and make it run faster & smoother.
 
-## Other JavaScript OpenPGP Implementation
+##<a name="impl-js" />Other JavaScript OpenPGP Implementation
 
 * Hanewinkel
   * Goal: First known OpenPGP JavaScript implementation
@@ -56,12 +56,12 @@ My code works for verification, but there are a number of places which I'd like 
   * Goal: Core Library + Mobile Phone GUI
   * URL: https://github.com/GPGTools/Mobile/wiki/Introduction
 
-## Other OpenSource OpenPGP Implementation
+##<a name="impl-other" />Other OpenSource OpenPGP Implementation
 
 * [GnuPG](http://www.gnupg.org/) (C, most complete OpenPGP implementation)
 * [Crypt-OpenPGP](http://search.cpan.org/dist/Crypt-OpenPGP/) (Perl, most complete OpenPGP implementation besides GPG)
 
-## Other Related Projects
+##<a name="related-projects" />Other Related Projects
 * [cr-gpg](https://github.com/RC1140/cr-gpg/): A chrome plugin that enables gpg encryption and decryption for the gmail web interface
 * [firebreath](http://code.google.com/p/firebreath/): FireBreath aims to be a cross-platform plugin architecture, targeting browsers that support NPAPI and Internet Explorer on Windows, Mac and Linux.
 * [domcrypt](https://github.com/daviddahl/domcrypt): fast, native Public Key Encryption exposed to JavaScript/DOMWindows for Firefox
