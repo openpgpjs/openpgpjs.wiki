@@ -6,8 +6,7 @@
  * Functionalities
  * Other JavaScript OpenPGP Implementation
  * Other OpenSource OpenPGP Implementation
- * Other Releated Projects
- * Other pages
+ * Other Related Projects
 
 ## Visual Overview
 
@@ -62,7 +61,9 @@ My code works for verification, but there are a number of places which I'd like 
 * [GnuPG](http://www.gnupg.org/) (C, most complete OpenPGP implementation)
 * [Crypt-OpenPGP](http://search.cpan.org/dist/Crypt-OpenPGP/) (Perl, most complete OpenPGP implementation besides GPG)
 
-## Other Releated Projects
-* [domcrypt](https://github.com/daviddahl/domcrypt) (Firefox extension)
-* [FirePG](http://getfiregpg.org/s/home) (Firefox extension)
-* [CryptoStick](http://www.privacyfoundation.de/crypto_stick/) (Secure private key storage)
+## Other Related Projects
+* [cr-gpg](https://github.com/RC1140/cr-gpg/): A chrome plugin that enables gpg encryption and decryption for the gmail web interface
+* [firebreath](http://code.google.com/p/firebreath/): FireBreath aims to be a cross-platform plugin architecture, targeting browsers that support NPAPI and Internet Explorer on Windows, Mac and Linux.
+* [domcrypt](https://github.com/daviddahl/domcrypt): fast, native Public Key Encryption exposed to JavaScript/DOMWindows for Firefox
+* [FirePG](http://getfiregpg.org/s/home): FireGPG is a Firefox extension that provides an integrated interface to apply GnuPG operations to the text of any web page, including encryption, decryption, signing, and signature verification.
+* [CryptoStick](http://www.privacyfoundation.de/crypto_stick/): A secure USB private key storage.
