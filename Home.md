@@ -7,5 +7,5 @@ The idea is to implement all the needed OpenPGP functionality in a JavaScript li
 
 ## Table of Contents
 
- * [Introduction](Introduction)
- * [Team](Team)
+ * [[Introduction]]
+ * [[Team]]
