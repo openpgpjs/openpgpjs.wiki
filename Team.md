@@ -20,3 +20,5 @@ It's important for a project to know who's responsible for which part so everyon
     * Key Storage
         * Crypto Stick: Jan
         * Keyserver Network: John
+
+## [[Back to the Main-Wiki|https://github.com/openpgpjs/openpgpjs/wiki]]
