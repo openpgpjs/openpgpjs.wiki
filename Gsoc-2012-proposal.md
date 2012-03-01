@@ -16,7 +16,7 @@ No, we have neither participated in GSoC …
 LGPL
 
 #####6 What is the URL for your ideas page?
-https://github.com/OpenPGPjs/OpenPGPjs/wiki/GSoc-2012-Ideas
+https://github.com/openpgpjs/openpgpjs/wiki/GSoc-2012-Ideas
 
 #####7 What is the main development mailing list for your organization?
 The mailing list [http://list.openpgpjs.org](http://list.openpgpjs.org/).
