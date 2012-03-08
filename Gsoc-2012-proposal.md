@@ -26,10 +26,14 @@ Our IRC channel is at irc.freenode.net, port 6667, channel #openpgpjs or accessi
 
 #####9 Does your organization have an application template you would like to see students use? If so, please provide it now.
 
-* Have you been involved with software projects before? If so, please name them describe your role in that project.
+* YOU. Who are you? Age? Where do you live? Are you studying or still in school or working? The personal basics.
+* Have you been involved with software projects before? If so, please name them and describe your role in that project.
 * What coding languages do you speak and for how long?
 * Could you name a few reasons for your choice to apply for participation with the OpenPGP.js Project?
 * Besides the things listed on our own ideas page, let your own imagination speak: What is OpenPGP.js missing?
+* Anything else?
+
+If you are a student interested in participating and working with the OpenPGP.js Project, please mail your answers to OpenPGP.js Orga List <org@openpgpjs.org>.
 
 #####10 Who will be your backup organization administrator?
 [Alexander Willner](https://github.com/OpenPGP.js/OpenPGP.js/wiki/Overview) who is a core-team member from the very start of the project. He's working in the IT department of the university of Berlin and has experience in the field of project management and organization.
