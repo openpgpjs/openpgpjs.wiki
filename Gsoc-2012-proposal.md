@@ -36,16 +36,10 @@ Our IRC channel is at irc.freenode.net, port 6667, channel #openpgpjs or accessi
 If you are a student interested in participating and working with the OpenPGP.js Project, please mail your answers to OpenPGP.js Orga List <org@openpgpjs.org>.
 
 #####10 Who will be your backup organization administrator?
-[Alexander Willner](https://github.com/OpenPGP.js/OpenPGP.js/wiki/Overview) who is a core-team member from the very start of the project. He's working in the IT department of the university of Berlin and has experience in the field of project management and organization.
+Tankred Hase is a core-team member from the very start of the project and is actively using and testing the core library in other projects.
 
 #####11 What criteria did you use to select your mentors for this year's program? Please be as specific as possible.
-The two mentors for the GSoC program are the two lead-developers of the OpenPGP.js project and thus the best informed people available.
- 
-XXX has been developing XXX.  Since he did XXX he's the ideal person for everything XXX related.
-
-YYY is "in charge" of YYY. He also YYY. But YYY.
- 
-Both developers are intimately familiar with the inner workings of the other tools we provide as well.
+The mentor for the GSoC program is the lead-developer of the SafeWith.me project that was one of the first projects that are based on the OpenPGP.js library. He was a test and software engineer at different companies in Germany.
 
 #####12 What is your plan for dealing with disappearing students?
 We try to be very open and transparent about our work. Communication is a key element in our team and we do that via several channels to stay on top of things and discuss issues and come to the best solutions. We expect the same from the applying students. We'll do our best to integrate them very closely into our existing communication. If a student really should disappear we'd try to reach out in a friendly way to get a picture of why he went silent. If no reply is heard, we'd have to inform the student that his disappearance will be reflected in the evaluation. Also we'd have to see how the student can catch up with the delayed schedule. If the reasons given for the disapearance are not sufficient we might have to consider dropping the student.
