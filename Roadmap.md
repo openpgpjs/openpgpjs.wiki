@@ -1,6 +1,4 @@
 
-## Roadmap
-
 ##<a name="goals" />Goals
  * Full Chrome Support
    * Additional Tag types
@@ -27,4 +25,4 @@ Major versions are going to correspond with major items on the roadmap for openp
 Minor versions will be determined based on the date of compilation.
 
 
-## [[Back to the Main-Wiki|https://github.com/openpgpjs/openpgpjs/wiki]]
+### [[Back to the Main-Wiki|https://github.com/openpgpjs/openpgpjs/wiki]]
