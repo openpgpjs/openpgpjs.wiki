@@ -60,6 +60,7 @@ My code works for verification, but there are a number of places which I'd like 
 
 * [GnuPG](http://www.gnupg.org/) (C, most complete OpenPGP implementation)
 * [Crypt-OpenPGP](http://search.cpan.org/dist/Crypt-OpenPGP/) (Perl, most complete OpenPGP implementation besides GPG)
+* [php-gpg](https://github.com/jasonhinkle/php-gpg) (Pure PHP implementation of PGP encryption)
 
 ##<a name="related-projects" />Other Related Projects
 * [cr-gpg](https://github.com/RC1140/cr-gpg/): A chrome plugin that enables gpg encryption and decryption for the gmail web interface
