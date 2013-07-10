@@ -60,6 +60,10 @@ My code works for verification, but there are a number of places which I'd like 
 
 * [GnuPG](http://www.gnupg.org/) (C, most complete OpenPGP implementation)
 * [Crypt-OpenPGP](http://search.cpan.org/dist/Crypt-OpenPGP/) (Perl, most complete OpenPGP implementation besides GPG)
+* [openpgp-php](https://github.com/singpolyma/openpgp-php)
+* [openpgp-python](https://github.com/singpolyma/openpgp-python)
+* [openpgp-ruby](https://github.com/singpolyma/openpgp)
+* [openpgp-haskell](https://github.com/singpolyma/openphp-haskell)
 * [php-gpg](https://github.com/jasonhinkle/php-gpg) (Pure PHP implementation of PGP encryption)
 
 ##<a name="related-projects" />Other Related Projects
