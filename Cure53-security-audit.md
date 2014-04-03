@@ -3,7 +3,7 @@ overall of 26 issues. Among these findings, Cure53 has classified 12 as vulnerab
 
 The complete report is available at: [https://cure53.de/pentest-report_openpgpjs.pdf](https://cure53.de/pentest-report_openpgpjs.pdf)
 
-With [release v0.5.1](https://github.com/openpgpjs/openpgpjs/releases/tag/v0.5.1) all critical, high and medium issues have been fixed. In the following we list all issues with their status and reference to GitHub commits if available.
+With [release v0.5.0](https://github.com/openpgpjs/openpgpjs/releases/tag/v0.5.0) all critical, high and medium issues have been fixed. In the following we list all issues with their status and reference to GitHub commits if available.
 
 ### Fixed issues
 
