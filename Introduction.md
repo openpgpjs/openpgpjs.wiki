@@ -36,9 +36,9 @@ My code works for verification, but there are a number of places which I'd like 
 * Hanewinkel
   * Goal: First known OpenPGP JavaScript implementation
   * URL: http://www.hanewin.net/encrypt/
-* Ryan
+* Barry
   * Goal: Zimbra plugin
-  * URL: http://fitblip.github.com/JSPGP-Stuffs/pubkey.html
+  * URL: https://github.com/barrydegraaff/pgp-zimlet
 * Mete0r
   * Goal: Core library
   * URL: https://github.com/mete0r/openpgp-js
