@@ -44,7 +44,7 @@
 * [openpgp-php](https://github.com/singpolyma/openpgp-php)
 * [openpgp-python](https://github.com/singpolyma/openpgp-python)
 * [openpgp-ruby](https://github.com/singpolyma/openpgp)
-* [openpgp-haskell](https://github.com/singpolyma/openphp-haskell)
+* [openpgp-haskell](https://github.com/singpolyma/openpgp-haskell)
 * [php-gpg](https://github.com/jasonhinkle/php-gpg) (Pure PHP implementation of PGP encryption)
 
 ##<a name="related-projects" />Other Related Projects
