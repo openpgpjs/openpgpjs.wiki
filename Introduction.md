@@ -41,6 +41,7 @@
 
 * [GnuPG](http://www.gnupg.org/) (C, most complete OpenPGP implementation)
 * [Bouncy Castle](https://www.bouncycastle.org/) OpenPGP Generator/Processor (for [Java](https://www.bouncycastle.org/java.html) and [C#](https://www.bouncycastle.org/csharp/index.html))
+* [ObjectivePGP][http://objectivepgp.com) (Objective-C, Swift)
 * [Crypt-OpenPGP](http://search.cpan.org/dist/Crypt-OpenPGP/) (Perl, most complete OpenPGP implementation besides GPG)
 * [openpgp-php](https://github.com/singpolyma/openpgp-php)
 * [openpgp-python](https://github.com/singpolyma/openpgp-python)
