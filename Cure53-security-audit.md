@@ -16,6 +16,7 @@ With [release v0.5.0](https://github.com/openpgpjs/openpgpjs/releases/tag/v0.5.0
 * OP-01-011 Error suppression in UTF-8 decoding function (Medium) ([28e7a80eba](https://github.com/openpgpjs/openpgpjs/commit/28e7a80ebabae5c6d6bbf93d33911f99414583bc))
 * OP-01-020 Missing check in DSA signature generation (Medium) ([04680a67cd](https://github.com/openpgpjs/openpgpjs/commit/04680a67cd904abcb4c0e4332d59d763d45d4c80))
 * OP-01-006 Generated keys have no stored algorithm preference (Medium) ([1c818f2410](https://github.com/openpgpjs/openpgpjs/commit/1c818f2410bb098299d41006b41b0099f3daebe1))
+* OP-01-008 Algorithm Preferences ignored upon Decryption (Medium) ([3b9676f2e9](https://github.com/openpgpjs/openpgpjs/commit/3b9676f2e9a4984d7607a8552d884dd2365478b2))
 * OP-01-024 Random Range Bias in DSA/Elgamal (Low) ([3f626f4bfb](https://github.com/openpgpjs/openpgpjs/commit/3f626f4bfb23426dc6a5b4d6902ccdb6a95b1eda))
 * OP-01-018 Suggested improvement in RSA signature verification (Low) ([357d49f7e9](https://github.com/openpgpjs/openpgpjs/commit/357d49f7e9fa3268bf39fdda5a45feba898dfd68))
 * OP-01-001 Type confusion in crypto.random.RandomBuffer (Low) ([4d96089f72](https://github.com/openpgpjs/openpgpjs/commit/4d96089f72fb2b604d48d3001a4a7bb16901fc25))
@@ -27,7 +28,6 @@ With [release v0.5.0](https://github.com/openpgpjs/openpgpjs/releases/tag/v0.5.0
 
 ### Open issues
 
-* OP-01-008 Algorithm Preferences ignored upon Decryption (Medium)
 * OP-01-014 RSA Key Generation: Seeds are not destroyed (Low)
 * OP-01-004 Inconsistent Bit Length of RSA Keys (Low) (proposed solution would drop performance of key generation by 60%)
 * OP-01-012 RNG Bias in RSA Key Generation (Low)
