@@ -1,5 +1,17 @@
+## High level changes
+
+- Generate V5 keys by default (#1063)
+- Generate ECC keys by default (#1065)
+- Use AEAD protection by default (#1062)
+- Remove SHA-1 from default preferred hash algorithms (#1067)
+- Remove 3DES and CAST5 from default preferred symmetric algorithms (#1068)
+- Remove Worker (#1072)
+
 ## API Changes
 
+- Rename config option names to camelCase (#1088)
+- Rename util function names to camelCase (#1091)
+- Rename enums to use camelCase (#1093)
 - `openpgp.key.read` and `openpgp.key.readArmored` now return only a single key object, or throw an error if the key failed to parse or if the key block contains multiple keys
 - `openpgp.key.readAll` and `openpgp.key.readAllArmored` have been added. They return an array of key objects, or throw if any of the keys in the key block failed to parse
 - `openpgp.encrypt`, `sign`, `encryptSessionKey`, `encryptKey` and `decryptKey` now return their result directly without wrapping it in a "results" object
