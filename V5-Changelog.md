@@ -1,4 +1,4 @@
-## High level changes
+## Functionality changes
 
 - Generate V5 keys by default ([#1063](https://github.com/openpgpjs/openpgpjs/pull/1063))
 - Generate ECC keys by default ([#1065](https://github.com/openpgpjs/openpgpjs/pull/1065))
@@ -7,7 +7,7 @@
 - Remove 3DES and CAST5 from default preferred symmetric algorithms ([#1068](https://github.com/openpgpjs/openpgpjs/pull/1068))
 - Remove Worker ([#1072](https://github.com/openpgpjs/openpgpjs/pull/1072))
 
-## API Changes
+## High-level API changes
 
 - Rename config option names to camelCase ([#1088](https://github.com/openpgpjs/openpgpjs/pull/1088))
 - Rename util function names to camelCase ([#1091](https://github.com/openpgpjs/openpgpjs/pull/1091))
@@ -19,6 +19,30 @@
 - Add a new `openpgp.generateSessionKey` function
 - Remove the `returnSessionKey` option of `openpgp.encrypt` (separately call `openpgp.generateSessionKey({ publicKeys })` instead and call `openpgp.encrypt({ sessionKey })` with the result)
 - `openpgp.initWorker` now throws if Web Workers are not available or the worker failed to load
+
+## Low-level API changes
+
+- Rename `openpgp.packet.*` to `openpgp.*Packet`
+- Rename `openpgp.packet.Userid` to `openpgp.UserIDPacket`
+- Rename `openpgp.packet.Literal` to `openpgp.LiteralDataPacket`
+- Rename `openpgp.packet.Compressed` to `openpgp.CompressedDataPacket`
+- Rename `openpgp.packet.SymmetricallyEncrypted` to `openpgp.SymmetricallyEncryptedDataPacket`
+- Rename `openpgp.packet.SymEncryptedIntegrityProtected` to `openpgp.SymEncryptedIntegrityProtectedDataPacket`
+- Rename `openpgp.packet.SymEncryptedAEADProtected` to `openpgp.AEADEncryptedDataPacket`
+
+[]()
+
+- Rename `openpgp.enums.packet.userid` to `openpgp.enums.packet.userID`
+- Rename `openpgp.enums.packet.literal` to `openpgp.enums.packet.literalData`
+- Rename `openpgp.enums.packet.compressed` to `openpgp.enums.packet.compressedData`
+- Rename `openpgp.enums.packet.symmetricallyEncrypted` to `openpgp.enums.packet.symmetricallyEncryptedData`
+- Rename `openpgp.enums.packet.symEncryptedIntegrityProtected` to `openpgp.enums.packet.symEncryptedIntegrityProtectedData`
+- Rename `openpgp.enums.packet.symEncryptedAEADProtected` to `openpgp.enums.packet.AEADEncryptedData`
+
+[]()
+
+- Rename `openpgp.message.generateSessionKey` to `openpgp.message.Message.generateSessionKey`
+- Rename `openpgp.message.encryptSessionKey` to `openpgp.message.Message.encryptSessionKey`
 
 ## Examples
 
