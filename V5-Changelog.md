@@ -9,14 +9,16 @@
 
 ## High-level API changes
 
-- `openpgp.key.read` and `openpgp.key.readArmored` have been replaced by `openpgp.readKey` and `openpgp.readArmoredKey`, which now return only a single key object, or throw an error if the key failed to parse or if the key block contains multiple keys
-- `openpgp.message.read`, `openpgp.message.readArmored`, `openpgp.signature.read` and `openpgp.signature.readArmored` have been replaced by `openpgp.readMessage`, `readArmoredMessage`, `readSignature` and `readArmoredSignature`, respectively
-- `openpgp.readAllKeys` and `openpgp.key.readAllArmoredKeys` have been added. They return an array of key objects, or throw if any of the keys in the key block failed to parse
-- `openpgp.encrypt`, `sign`, `encryptSessionKey`, `encryptKey` and `decryptKey` now return their result directly without wrapping it in a "results" object
-- Remove the `detached` option of `openpgp.encrypt` (separately call `openpgp.sign({ message, privateKeys, detached: true })` instead; and don't forget to remove the `privateKeys` option from `openpgp.encrypt` as well if you do so, if you don't want the message to be signed inline)
+([Examples below](#Examples))
+
+- Replace `openpgp.key.readArmored` and `openpgp.key.read` with `openpgp.readArmoredKey` and `openpgp.readKey`, which now return only a single key object, or throw an error if the key failed to parse or if the key block contains multiple keys
+- Add `openpgp.readAllArmoredKeys` and `openpgp.key.readAllKeys`. They return an array of key objects, or throw if any of the keys in the key block failed to parse
+- Replace `openpgp.message.readArmored`, `openpgp.message.read`, `openpgp.signature.readArmored`, `openpgp.signature.read` and `openpgp.cleartext.readArmored` with `openpgp.readArmoredMessage`, `readMessage`, `readArmoredSignature`, `readSignature` and `readArmoredCleartextMessage`, respectively
+- Replace `openpgp.message.fromText`, `openpgp.message.fromBinary` and `openpgp.cleartext.fromText` with `openpgp.Message.fromText`, `openpgp.Message.fromBinary` and `openpgp.CleartextMessage.fromText`, respectively
+- In `openpgp.encrypt`, `sign`, `encryptSessionKey`, `encryptKey` and `decryptKey`, return the result directly without wrapping it in a "results" object
+- Remove the `detached` option of `openpgp.encrypt`. You can separately call `openpgp.sign({ message, privateKeys, detached: true })` instead (don't forget to remove the `privateKeys` option from `openpgp.encrypt` as well if you do so, if you don't want the message to be signed inline). However, note that storing detached signatures of plaintext data together with the encrypted data is not secure
 - Add a new `openpgp.generateSessionKey` function
 - Remove the `returnSessionKey` option of `openpgp.encrypt` (separately call `openpgp.generateSessionKey({ publicKeys })` instead and call `openpgp.encrypt({ sessionKey })` with the result)
-- `openpgp.initWorker` now throws if Web Workers are not available or the worker failed to load
 - All `openpgp.config.option_names` have been changed to camelCase `openpgp.config.optionNames` ([#1088](https://github.com/openpgpjs/openpgpjs/pull/1088))
   - `openpgp.config.versionstring` and `commentstring` have been renamed to `versionString` and `commentString`, respectively
 - All `openpgp.util.function_names()` have been changed to camelCase `openpgp.util.functionNames()` ([#1091](https://github.com/openpgpjs/openpgpjs/pull/1091))
