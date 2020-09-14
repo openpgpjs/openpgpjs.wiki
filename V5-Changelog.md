@@ -18,12 +18,12 @@
 - In `openpgp.encrypt`, `sign`, `encryptSessionKey`, `encryptKey` and `decryptKey`, return the result directly without wrapping it in a "results" object
 - Remove the `detached` option of `openpgp.encrypt`. You can separately call `openpgp.sign({ message, privateKeys, detached: true })` instead (don't forget to remove the `privateKeys` option from `openpgp.encrypt` as well if you do so, if you don't want the message to be signed inline). However, note that storing detached signatures of plaintext data together with the encrypted data is not secure
 - Add a new `openpgp.generateSessionKey` function
-- Remove the `returnSessionKey` option of `openpgp.encrypt` (separately call `openpgp.generateSessionKey({ publicKeys })` instead and call `openpgp.encrypt({ sessionKey })` with the result)
-- All `openpgp.config.option_names` have been changed to camelCase `openpgp.config.optionNames` ([#1088](https://github.com/openpgpjs/openpgpjs/pull/1088))
-  - `openpgp.config.versionstring` and `commentstring` have been renamed to `versionString` and `commentString`, respectively
-- All `openpgp.util.function_names()` have been changed to camelCase `openpgp.util.functionNames()` ([#1091](https://github.com/openpgpjs/openpgpjs/pull/1091))
+- Remove the `returnSessionKey` option of `openpgp.encrypt`. You can separately call `openpgp.generateSessionKey({ publicKeys })` instead and call `openpgp.encrypt({ sessionKey })` with the result
+- Rename all `openpgp.config.option_names` to camelCase `openpgp.config.optionNames` ([#1088](https://github.com/openpgpjs/openpgpjs/pull/1088))
+  - Rename `openpgp.config.versionstring` and `commentstring` to `versionString` and `commentString`, respectively
+- Rename all `openpgp.util.function_names()` to camelCase `openpgp.util.functionNames()` ([#1091](https://github.com/openpgpjs/openpgpjs/pull/1091))
   - `openpgp.config.Uint8Array_to_str`, `Uint8Array_to_hex`, `Uint8Array_to_b64` and `Uint8Array_to_MPI` have been renamed to `uint8ArrayToStr`, `uint8ArrayToHex`, `uint8ArrayToB64` and `uint8ArrayToMpi` respectively
-- All `openpgp.enum.*.value_names` have been changed to camelCase `openpgp.enum.*.valueNames` ([#1093](https://github.com/openpgpjs/openpgpjs/pull/1093))
+- Rename all `openpgp.enum.*.value_names` to camelCase `openpgp.enum.*.valueNames` ([#1093](https://github.com/openpgpjs/openpgpjs/pull/1093))
 
 ## Low-level API changes
 
@@ -46,8 +46,8 @@
 
 []()
 
-- Rename `openpgp.message.generateSessionKey` to `openpgp.message.Message.generateSessionKey`
-- Rename `openpgp.message.encryptSessionKey` to `openpgp.message.Message.encryptSessionKey`
+- Rename `openpgp.message.generateSessionKey` to `openpgp.Message.generateSessionKey`
+- Rename `openpgp.message.encryptSessionKey` to `openpgp.Message.encryptSessionKey`
 
 ## Examples
 
