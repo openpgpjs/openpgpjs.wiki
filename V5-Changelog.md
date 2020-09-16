@@ -12,7 +12,7 @@
 ([Examples below](#Examples))
 
 - Replace `openpgp.key.readArmored` and `openpgp.key.read` with `openpgp.readArmoredKey` and `openpgp.readKey`, which now return only a single key object, or throw an error if the key failed to parse or if the key block contains multiple keys
-- Add `openpgp.readAllArmoredKeys` and `openpgp.key.readAllKeys`. They return an array of key objects, or throw if any of the keys in the key block failed to parse
+- Add `openpgp.readArmoredKeys` and `readKeys`. They return an array of key objects, or throw if any of the keys in the key block failed to parse
 - Replace `openpgp.message.readArmored`, `openpgp.message.read`, `openpgp.signature.readArmored`, `openpgp.signature.read` and `openpgp.cleartext.readArmored` with `openpgp.readArmoredMessage`, `readMessage`, `readArmoredSignature`, `readSignature` and `readArmoredCleartextMessage`, respectively
 - Replace `openpgp.message.fromText`, `openpgp.message.fromBinary` and `openpgp.cleartext.fromText` with `openpgp.Message.fromText`, `openpgp.Message.fromBinary` and `openpgp.CleartextMessage.fromText`, respectively
 - In `openpgp.encrypt`, `sign`, `encryptSessionKey`, `encryptKey` and `decryptKey`, return the result directly without wrapping it in a "results" object
