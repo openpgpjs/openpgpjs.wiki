@@ -1,19 +1,17 @@
 ## Functionality changes
 
-- Generate V5 keys by default ([#1063](https://github.com/openpgpjs/openpgpjs/pull/1063))
 - Generate ECC keys by default ([#1065](https://github.com/openpgpjs/openpgpjs/pull/1065))
-- Use AEAD protection by default ([#1062](https://github.com/openpgpjs/openpgpjs/pull/1062))
 - Remove SHA-1 from default preferred hash algorithms ([#1067](https://github.com/openpgpjs/openpgpjs/pull/1067))
 - Remove 3DES and CAST5 from default preferred symmetric algorithms ([#1068](https://github.com/openpgpjs/openpgpjs/pull/1068))
-- Remove Worker ([#1072](https://github.com/openpgpjs/openpgpjs/pull/1072))
+- Remove the Worker ([#1072](https://github.com/openpgpjs/openpgpjs/pull/1072))
 
 ## High-level API changes
 
 ([Examples below](#Examples))
 
-- Replace `openpgp.key.readArmored` and `openpgp.key.read` with `openpgp.readArmoredKey` and `openpgp.readKey`, which now return only a single key object, or throw an error if the key failed to parse or if the key block contains multiple keys
-- Add `openpgp.readArmoredKeys` and `readKeys`. They return an array of key objects, or throw if any of the keys in the key block failed to parse
-- Replace `openpgp.message.readArmored`, `openpgp.message.read`, `openpgp.signature.readArmored`, `openpgp.signature.read` and `openpgp.cleartext.readArmored` with `openpgp.readArmoredMessage`, `readMessage`, `readArmoredSignature`, `readSignature` and `readArmoredCleartextMessage`, respectively
+- Replace `openpgp.key.readArmored` and `openpgp.key.read` with `openpgp.readKey`, which now takes an options object (either `{ armoredKey }` or `{ binaryKey }`), and returns only a single key object, or throws an error if the key failed to parse or if the key block contains multiple keys
+- Add `openpgp.readKeys`, which takes an options object (either `{ armoredKeys }` or `{ binaryKeys }`), and returns an array of key objects, or throws if any of the keys in the key block failed to parse
+- Replace `openpgp.message.readArmored`, `openpgp.message.read`, `openpgp.signature.readArmored`, `openpgp.signature.read` and `openpgp.cleartext.readArmored` with `openpgp.readMessage`, `readSignature` and `readCleartextMessage`, which now take an options object (either `{ armoredMessage }` or `{ binaryMessage }` for `readMessage`, et cetera)
 - Replace `openpgp.message.fromText`, `openpgp.message.fromBinary` and `openpgp.cleartext.fromText` with `openpgp.Message.fromText`, `openpgp.Message.fromBinary` and `openpgp.CleartextMessage.fromText`, respectively
 - In `openpgp.encrypt`, `sign`, `encryptSessionKey`, `encryptKey` and `decryptKey`, return the result directly without wrapping it in a "results" object
 - Remove the `detached` option of `openpgp.encrypt`. You can separately call `openpgp.sign({ message, privateKeys, detached: true })` instead (don't forget to remove the `privateKeys` option from `openpgp.encrypt` as well if you do so, if you don't want the message to be signed inline). However, note that storing detached signatures of plaintext data together with the encrypted data is not secure
@@ -21,9 +19,8 @@
 - Remove the `returnSessionKey` option of `openpgp.encrypt`. You can separately call `openpgp.generateSessionKey({ publicKeys })` instead and call `openpgp.encrypt({ sessionKey })` with the result
 - Rename all `openpgp.config.option_names` to camelCase `openpgp.config.optionNames` ([#1088](https://github.com/openpgpjs/openpgpjs/pull/1088))
   - Rename `openpgp.config.versionstring` and `commentstring` to `versionString` and `commentString`, respectively
-- Rename all `openpgp.util.function_names()` to camelCase `openpgp.util.functionNames()` ([#1091](https://github.com/openpgpjs/openpgpjs/pull/1091))
-  - `openpgp.config.Uint8Array_to_str`, `Uint8Array_to_hex`, `Uint8Array_to_b64` and `Uint8Array_to_MPI` have been renamed to `uint8ArrayToStr`, `uint8ArrayToHex`, `uint8ArrayToB64` and `uint8ArrayToMpi` respectively
 - Rename all `openpgp.enum.*.value_names` to camelCase `openpgp.enum.*.valueNames` ([#1093](https://github.com/openpgpjs/openpgpjs/pull/1093))
+- Remove `openpgp.util` ([#1175](https://github.com/openpgpjs/openpgpjs/pull/1175))
 
 ## Low-level API changes
 
@@ -63,8 +60,8 @@ const privateKey = (await openpgp.key.readArmored(armoredKey)).keys[0];
 v5:
 
 ```js
-import { readArmoredKey } from 'openpgp';
-const privateKey = await readArmoredKey(armoredKey);
+import { readKey } from 'openpgp';
+const privateKey = await readKey({ armoredKey });
 ```
 
 ##### Parse one or more keys (armored)
@@ -79,8 +76,8 @@ const publicKeys = (await openpgp.key.readArmored(armoredKeys)).keys;
 v5:
 
 ```js
-import { readArmoredKeys } from 'openpgp';
-const publicKeys = await readArmoredKeys(armoredKeys);
+import { readKeys } from 'openpgp';
+const publicKeys = await readKeys({ armoredKeys });
 ```
 
 ##### Encrypt text message (armored)
@@ -139,7 +136,7 @@ v5:
 import { encrypt, readMessage } from 'openpgp';
 import stream from 'web-stream-tools';
 const encrypted = await encrypt({ publicKeys, message, armor: false });
-const message = await readMessage(encrypted.data);
+const message = await readMessage({ binaryMessage: encrypted });
 message.packets.concat(await stream.readToEnd(message.packets.stream, _ => _)); // Optional, if you want to inspect trailing signature packets
 console.log(message.packets); // Array
 ```
@@ -239,8 +236,8 @@ console.log(verified.signatures); // Array
 v5:
 
 ```js
-import { readArmoredMessage, verify } from 'openpgp';
-const message = await readArmoredMessage(armor);
+import { readMessage, verify } from 'openpgp';
+const message = await readMessage({ armoredMessage });
 const verified = await verify({ publicKeys, message });
 console.log(verified.data); // String
 console.log(verified.signatures); // Array
@@ -262,7 +259,7 @@ v5:
 
 ```js
 import { readMessage, verify } from 'openpgp';
-const message = await readMessage(binary);
+const message = await readMessage({ binaryMessage });
 const verified = await verify({ publicKeys, message, format: 'binary' });
 console.log(verified.data); // Uint8Array
 console.log(verified.signatures); // Array
