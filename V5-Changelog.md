@@ -4,7 +4,7 @@
 - RSA keys can still be generated with the new `type` parameter of `generateKey`: ([#1179](https://github.com/openpgpjs/openpgpjs/pull/1179))
   ```js
   const { key } = await openpgp.generateKey({
-    userIds: [{ name: 'Test', email: 'test@email' }],
+    userIDs: [{ name: 'Test', email: 'test@email' }],
     type: 'rsa'
   });
   ```
@@ -19,6 +19,18 @@
 - `openpgp.WKD` has been moved to a separate package: [openpgpjs/wkd-client](https://github.com/openpgpjs/wkd-client)
 - `openpgp.Keyring` and `LocalStore` have been removed, because keyring handling and storage should be handled in the application, as localStorage may not meet the durability requirements of the application.
 - The built-in Web Worker and `openpgp.createWorker` have been removed (for the rationale, please see [#1072](https://github.com/openpgpjs/openpgpjs/pull/1072))
+- The "lightweight build" has been greatly reduced in size. The lightweight build loads certain dependencies on demand only when needed:
+  - The [indutny/elliptic](https://github.com/openpgpjs/elliptic) library is loaded only when using or generating an ECC key with a brainpool or secp256k1 curve (or the NIST curves if Web Crypto is not supported). When using Curve25519/Ed25519, "elliptic" is never loaded.
+  - The [indutny/bn.js](https://github.com/indutny/bn.js) library is only loaded when the native `BigInt` API is not supported (see [caniuse.com/bigint](https://caniuse.com/bigint)), and/or when the elliptic library is loaded (as it depends on bn.js).
+  - The [web-streams-polyfill](https://github.com/MattiasBuelens/web-streams-polyfill) and [web-streams-adapter](https://github.com/MattiasBuelens/web-streams-adapter) libraries are only loaded when streaming is used, and only if `TransformStream`s aren't natively supported (see [caniuse.com/transformstream](https://caniuse.com/mdn-api_transformstream_transformstream)).  
+  - To use the lightweight build:
+    ```js
+    import * as openpgp from 'openpgp/lightweight';
+    ```
+- OpenPGP.js has been refactored to be more amenable to dead-code elimination, such that it's now more beneficial to only import the functions you need. For example, if you only import `generateKey`, support for encrypting and compressing messages is not needed, reducing the size of the build when using a build system such as [webpack](https://webpack.js.org/):
+  ```js
+  import { generateKey } from 'openpgp/lightweight';
+  ```
 
 ## High-level API changes
 
@@ -36,11 +48,15 @@
   - `openpgp.readMessage` now takes an options object (either `{ armoredMessage }` or `{ binaryMessage }`)
   - `openpgp.readSignature` now takes an options object (either `{ armoredSignature }` or `{ binarySignature }`)
   - `openpgp.readCleartextMessage` now takes an options object (`{ cleartextMessage }`)
-- Replace `openpgp.message.fromText` with `openpgp.Message.fromText`, `openpgp.message.fromBinary` with `openpgp.Message.fromBinary`, and `openpgp.cleartext.fromText` with `openpgp.CleartextMessage.fromText`
+- Replace `openpgp.message.fromText/fromBinary` with `await openpgp.createMessage`, and `openpgp.cleartext.fromText` with `await openpgp.createCleartextMessage`
+  - `openpgp.createMessage` now takes an options object (either `{ text }` or `{ binary }`) and returns a `Promise<Message>`
+  - `openpgp.createCleartextMessage` now takes an options object (`{ text }`) and returns a `Promise<CleartextMessage>`
 - In `openpgp.encrypt`, `sign`, `encryptSessionKey`, `encryptKey` and `decryptKey`, return the result directly without wrapping it in a "results" object
 - Remove the `detached` option of `openpgp.encrypt`. You can separately call `openpgp.sign({ message, privateKeys, detached: true })` instead (don't forget to remove the `privateKeys` option from `openpgp.encrypt` as well if you do so, if you don't want the message to be signed inline). However, note that storing detached signatures of plaintext data together with the encrypted data is not secure
 - Add a new `openpgp.generateSessionKey` function
-- Remove the `returnSessionKey` option of `openpgp.encrypt`. You can separately call `openpgp.generateSessionKey({ publicKeys })` instead and call `openpgp.encrypt({ sessionKey })` with the result
+- Remove the `returnSessionKey` option of `openpgp.encrypt`. You can separately call `openpgp.generateSessionKey({ publicKeys })` instead and call `openpgp.encrypt({ sessionKey })` with the result.
+- Remove the `streaming` option of `openpgp.encrypt`, `decrypt`, `sign` and `verify`. These functions now only use streaming when a [`ReadableStream`](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream) or [Node.js `Readable` stream](https://nodejs.org/api/stream.html#stream_class_stream_readable) is passed.
+- Throughout the API, `userId` has been changed to `userID`, and `keyId` has been changed to `keyID`. This affects the `userIDs` option of `openpgp.generateKey`, the `fromUserIDs` and `toUserIDs` options of `openpgp.encrypt` and `decrypt`, `Key.prototype.getKeyID` and `getKeyIDs`, `Message.prototype.getEncryptionKeyID` and `getSigningKeyID`, etc.
 - Rename all `openpgp.enum.*.value_names` to camelCase `openpgp.enum.*.valueNames` ([#1093](https://github.com/openpgpjs/openpgpjs/pull/1093))
 - Remove `openpgp.util` ([#1175](https://github.com/openpgpjs/openpgpjs/pull/1175))
 
@@ -56,7 +72,7 @@
   - For example, you can now generate a single V5 key as follows:
     ```js
     const { key } = await openpgp.generateKey({
-      userIds: [{ name: 'Test', email: 'test@email' }],
+      userIDs: [{ name: 'Test', email: 'test@email' }],
       config: { v5Keys: true }
     });
     ```
@@ -79,7 +95,7 @@
 - Rename `openpgp.enums.packet.compressed` to `openpgp.enums.packet.compressedData`
 - Rename `openpgp.enums.packet.symmetricallyEncrypted` to `openpgp.enums.packet.symmetricallyEncryptedData`
 - Rename `openpgp.enums.packet.symEncryptedIntegrityProtected` to `openpgp.enums.packet.symEncryptedIntegrityProtectedData`
-- Rename `openpgp.enums.packet.symEncryptedAEADProtected` to `openpgp.enums.packet.AEADEncryptedData`
+- Rename `openpgp.enums.packet.symEncryptedAEADProtected` to `openpgp.enums.packet.aeadEncryptedData`
 
 []()
 
@@ -134,8 +150,8 @@ console.log(encrypted.data); // String
 v5:
 
 ```js
-import { Message, encrypt } from 'openpgp';
-const message = Message.fromText(text);
+import { createMessage, encrypt } from 'openpgp';
+const message = await createMessage({ text });
 const encrypted = await encrypt({ publicKeys, message });
 console.log(encrypted); // String
 ```
@@ -154,8 +170,8 @@ console.log(encrypted.message.packets.write()); // Uint8Array
 v5:
 
 ```js
-import { Message, encrypt } from 'openpgp';
-const message = Message.fromBinary(data);
+import { createMessage, encrypt } from 'openpgp';
+const message = await createMessage({ binary: data });
 const encrypted = await encrypt({ publicKeys, message, armor: false });
 console.log(encrypted); // Uint8Array
 ```
@@ -195,8 +211,8 @@ console.log(signed.data); // String
 v5:
 
 ```js
-import { CleartextMessage, sign } from 'openpgp';
-const message = CleartextMessage.fromText(text);
+import { createCleartextMessage, sign } from 'openpgp';
+const message = await createCleartextMessage({ text });
 const signed = await sign({ privateKeys, message });
 console.log(signed); // String
 ```
@@ -215,8 +231,8 @@ console.log(signed.message.packets.write()); // Uint8Array
 v5:
 
 ```js
-import { Message, sign } from 'openpgp';
-const message = Message.fromText(text);
+import { createMessage, sign } from 'openpgp';
+const message = await createMessage({ text });
 const signed = await sign({ privateKeys, message, armor: false });
 console.log(signed); // Uint8Array
 ```
@@ -235,8 +251,8 @@ console.log(signed.signature); // String
 v5:
 
 ```js
-import { Message, sign } from 'openpgp';
-const message = Message.fromText(util.removeTrailingSpaces(text));
+import { createMessage, sign } from 'openpgp';
+const message = await createMessage({ text: util.removeTrailingSpaces(text) });
 const signed = await sign({ privateKeys, message, detached: true });
 console.log(signed); // String
 ```
@@ -255,8 +271,8 @@ console.log(signed.signature.packets.write()); // Uint8Array
 v5:
 
 ```js
-import { Message, sign } from 'openpgp';
-const message = Message.fromText(text);
+import { createMessage, sign } from 'openpgp';
+const message = await createMessage({ text });
 const signed = await sign({ privateKeys, message, detached: true, armor: false });
 console.log(signed); // Uint8Array
 ```
@@ -358,9 +374,9 @@ encrypted.data.on('data', chunk => {
 v5:
 
 ```js
-import { Message, encrypt } from 'openpgp';
+import { createMessage, encrypt } from 'openpgp';
 const data = fs.createReadStream(filename, { encoding: 'utf8' });
-const message = Message.fromText(data);
+const message = await createMessage({ text: data });
 const encrypted = await encrypt({ publicKeys, message });
 encrypted.on('data', chunk => {
   console.log(chunk); // String
@@ -382,9 +398,9 @@ openpgp.stream.webToNode(encrypted.message.packets.write()).pipe(targetStream);
 v5:
 
 ```js
-import { Message, encrypt } from 'openpgp';
+import { createMessage, encrypt } from 'openpgp';
 const data = fs.createReadStream(filename);
-const message = Message.fromBinary(data);
+const message = await createMessage({ binary: data });
 const encrypted = await encrypt({ publicKeys, message, armor: false });
 encrypted.pipe(targetStream);
 ```
