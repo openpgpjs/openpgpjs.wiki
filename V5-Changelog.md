@@ -44,6 +44,9 @@
   - It takes an options object (either `{ armoredKeys }` or `{ binaryKeys }`)
   - It returns an array of key objects
   - It throws if any of the keys in the key block failed to parse
+- Add `openpgp.readPrivateKey` and `openpgp.readPrivateKeys`
+  - These behave identically to `readKey` and `readKeys`, but additionally guarantee that a private key is returned
+  - They throw an error if the parsed key is a public key
 - Remove `Key.prototype.encrypt/decrypt` in favor of `openpgp.encryptKey/decryptKey`
   - These functions take an option object (`{ privateKey, passphrase }`)
   - They return a clone of the key object, rather than mutating the key
@@ -56,9 +59,15 @@
   - `openpgp.createMessage` now takes an options object (either `{ text }` or `{ binary }`) and returns a `Promise<Message>`
   - `openpgp.createCleartextMessage` now takes an options object (`{ text }`) and returns a `Promise<CleartextMessage>`
 - In `openpgp.encrypt`, `sign`, `encryptSessionKey`, `encryptKey` and `decryptKey`, return the result directly without wrapping it in a "results" object
+- In all top-level functions, rename `public/privateKeys` to `encryption/decryption/signing/verificationKeys` depending on their use
+  - In `openpgp.encrypt`, `encryptSessionKey`, and `generateSessionKey` (see below), `publicKeys` is now called `encryptionKeys`
+  - In `openpgp.encrypt` and `sign`, `privateKeys` is now called `signingKeys`
+  - In `openpgp.decrypt` and `decryptSessionKeys`, `privateKeys` is now called `decryptionKeys`
+  - In `openpgp.decrypt` and `verify`, `publicKeys` is now called `verificationKeys`
+  - Similarly, rename `toUserIDs` to `encryptionUserIDs` and `fromUserIDs` to `signingUserIDs`
 - Remove the `detached` option of `openpgp.encrypt`. You can separately call `openpgp.sign({ message, privateKeys, detached: true })` instead (don't forget to remove the `privateKeys` option from `openpgp.encrypt` as well if you do so, if you don't want the message to be signed inline). However, note that storing detached signatures of plaintext data together with the encrypted data is not secure
 - Add a new `openpgp.generateSessionKey` function
-- Remove the `returnSessionKey` option of `openpgp.encrypt`. You can separately call `openpgp.generateSessionKey({ publicKeys })` instead and call `openpgp.encrypt({ sessionKey })` with the result.
+- Remove the `returnSessionKey` option of `openpgp.encrypt`. You can separately call `openpgp.generateSessionKey({ encryptionKeys: publicKeys })` instead and call `openpgp.encrypt({ sessionKey })` with the result.
 - Remove the `streaming` option of `openpgp.encrypt`, `decrypt`, `sign` and `verify`. These functions now only use streaming when a [`ReadableStream`](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream) or [Node.js `Readable` stream](https://nodejs.org/api/stream.html#stream_class_stream_readable) is passed.
 - Add an `expectSigned` option to `openpgp.encrypt` and `verify`, which causes these functions to throw if there was no valid signature in the message.
 - Throughout the API, `userId` has been changed to `userID`, and `keyId` has been changed to `keyID`. This affects the `userIDs` option of `openpgp.generateKey`, the `fromUserIDs` and `toUserIDs` options of `openpgp.encrypt` and `decrypt`, `Key.prototype.getKeyID` and `getKeyIDs`, `Message.prototype.getEncryptionKeyID` and `getSigningKeyID`, etc.
@@ -109,22 +118,36 @@
 
 ## Examples
 
-##### Parse and decrypt a private key (armored)
+##### Parse a public key (armored)
 
 v4:
 
 ```js
 import * as openpgp from 'openpgp';
-const privateKey = (await openpgp.key.readArmored(armoredKey)).keys[0];
-await privateKey.decrypt(passphrase);
+const publicKey = (await openpgp.key.readArmored(armoredKey)).keys[0];
 ```
 
 v5:
 
 ```js
-import { readKey, decryptKey } from 'openpgp';
-const privateKey = await readKey({ armoredKey });
-const decryptedPrivateKey = await decryptKey({ privateKey, passphrase });
+import { readKey } from 'openpgp';
+const publicKey = await readKey({ armoredKey });
+```
+
+##### Parse a public key (binary)
+
+v4:
+
+```js
+import * as openpgp from 'openpgp';
+const publicKey = (await openpgp.key.read(armoredKey)).keys[0];
+```
+
+v5:
+
+```js
+import { readKey } from 'openpgp';
+const publicKey = await readKey({ binaryKey });
 ```
 
 ##### Parse one or more public keys (armored)
@@ -143,6 +166,24 @@ import { readKeys } from 'openpgp';
 const publicKeys = await readKeys({ armoredKeys });
 ```
 
+##### Parse and decrypt a private key (armored)
+
+v4:
+
+```js
+import * as openpgp from 'openpgp';
+const privateKey = (await openpgp.key.readArmored(armoredKey)).keys[0];
+await privateKey.decrypt(passphrase);
+```
+
+v5:
+
+```js
+import { readPrivateKey, decryptKey } from 'openpgp';
+const privateKey = await readPrivateKey({ armoredKey }); // Or `readKey` - `readPrivateKey` is helpful for better TypeScript type hinting.
+const decryptedPrivateKey = await decryptKey({ privateKey, passphrase });
+```
+
 ##### Encrypt and sign text message (armored)
 
 v4:
@@ -150,7 +191,7 @@ v4:
 ```js
 import * as openpgp from 'openpgp';
 const message = openpgp.message.fromText(text);
-const encrypted = await openpgp.encrypt({ publicKeys, privateKeys, message });
+const encrypted = await openpgp.encrypt({ publicKeys: publicKeys, privateKeys: privateKeys, message });
 console.log(encrypted.data); // String
 ```
 
@@ -159,7 +200,7 @@ v5:
 ```js
 import { createMessage, encrypt } from 'openpgp';
 const message = await createMessage({ text });
-const encrypted = await encrypt({ publicKeys, privateKeys, message });
+const encrypted = await encrypt({ encryptionKeys: publicKeys, signingKeys: privateKeys, message });
 console.log(encrypted); // String
 ```
 
@@ -170,7 +211,7 @@ v4:
 ```js
 import * as openpgp from 'openpgp';
 const message = openpgp.message.fromBinary(data);
-const encrypted = await openpgp.encrypt({ publicKeys, privateKeys, message, armor: false });
+const encrypted = await openpgp.encrypt({ publicKeys: publicKeys, privateKeys: privateKeys, message, armor: false });
 console.log(encrypted.message.packets.write()); // Uint8Array
 ```
 
@@ -179,7 +220,7 @@ v5:
 ```js
 import { createMessage, encrypt } from 'openpgp';
 const message = await createMessage({ binary: data });
-const encrypted = await encrypt({ publicKeys, privateKeys, message, armor: false });
+const encrypted = await encrypt({ encryptionKeys: publicKeys, signingKeys: privateKeys, message, armor: false });
 console.log(encrypted); // Uint8Array
 ```
 
@@ -189,7 +230,7 @@ v4:
 
 ```js
 import * as openpgp from 'openpgp';
-const encrypted = await openpgp.encrypt({ publicKeys, privateKeys, message, armor: false });
+const encrypted = await openpgp.encrypt({ publicKeys: publicKeys, privateKeys: privateKeys, message, armor: false });
 console.log(encrypted.message.packets); // Array
 ```
 
@@ -198,9 +239,9 @@ v5:
 ```js
 import { encrypt, readMessage } from 'openpgp';
 import stream from 'web-stream-tools';
-const encrypted = await encrypt({ publicKeys, privateKeys, message, armor: false });
+const encrypted = await encrypt({ encryptionKeys: publicKeys, signingKeys: privateKeys, message, armor: false });
 const message = await readMessage({ binaryMessage: encrypted });
-message.packets.concat(await stream.readToEnd(message.packets.stream, _ => _)); // Optional, if you want to inspect trailing packets (usually not necessary)
+message.packets.push(...await stream.readToEnd(message.packets.stream, _ => _)); // Optional, if you want to inspect trailing packets (usually not necessary)
 console.log(message.packets); // Array
 ```
 
@@ -211,7 +252,7 @@ v4:
 ```js
 import * as openpgp from 'openpgp';
 const message = openpgp.message.readArmored(armoredMessage);
-const decrypted = await openpgp.decrypt({ privateKeys, publicKeys, message });
+const decrypted = await openpgp.decrypt({ privateKeys: privateKeys, publicKeys: publicKeys, message });
 console.log(decrypted.data); // String
 console.log(decrypted.signatures[0].valid); // Boolean
 ```
@@ -221,7 +262,7 @@ v5:
 ```js
 import { readMessage, decrypt } from 'openpgp';
 const message = await readMessage({ armoredMessage });
-const decrypted = await decrypt({ publicKeys, privateKeys, message });
+const decrypted = await decrypt({ decryptionKeys: privateKeys, verificationKeys: publicKeys, message });
 console.log(decrypted.data); // String
 console.log(await decrypted.signatures[0].verified); // Boolean
 ```
@@ -233,7 +274,7 @@ v4:
 ```js
 import * as openpgp from 'openpgp';
 const message = openpgp.message.read(binaryMessage);
-const decrypted = await openpgp.decrypt({ privateKeys, publicKeys, message });
+const decrypted = await openpgp.decrypt({ privateKeys: privateKeys, publicKeys: publicKeys, message });
 console.log(decrypted.data); // String
 console.log(decrypted.signatures[0].valid); // Boolean
 ```
@@ -243,7 +284,7 @@ v5:
 ```js
 import { readMessage, decrypt } from 'openpgp';
 const message = await readMessage({ binaryMessage });
-const decrypted = await decrypt({ publicKeys, privateKeys, message, format: 'binary' });
+const decrypted = await decrypt({ decryptionKeys: privateKeys, verificationKeys: publicKeys, message, format: 'binary' });
 console.log(decrypted.data); // Uint8Array
 console.log(await decrypted.signatures[0].verified); // Boolean
 ```
@@ -254,7 +295,7 @@ v4:
 
 ```js
 import * as openpgp from 'openpgp';
-const decrypted = await openpgp.decrypt({ privateKeys, publicKeys, message });
+const decrypted = await openpgp.decrypt({ privateKeys: privateKeys, publicKeys: publicKeys, message });
 if (!decrypted.signatures.some(signature => signature.valid)) {
   throw new Error("Couldn't find valid signature in message");
 }
@@ -264,7 +305,7 @@ v5:
 
 ```js
 import { decrypt } from 'openpgp';
-const decrypted = await decrypt({ publicKeys, privateKeys, message, expectSigned: true });
+const decrypted = await decrypt({ decryptionKeys: privateKeys, verificationKeys: publicKeys, message, expectSigned: true });
 ```
 
 ##### Sign cleartext message (armored)
@@ -274,7 +315,7 @@ v4:
 ```js
 import * as openpgp from 'openpgp';
 const message = openpgp.cleartext.fromText(text);
-const signed = await openpgp.sign({ privateKeys, message });
+const signed = await openpgp.sign({ privateKeys: privateKeys, message });
 console.log(signed.data); // String
 ```
 
@@ -283,7 +324,7 @@ v5:
 ```js
 import { createCleartextMessage, sign } from 'openpgp';
 const message = await createCleartextMessage({ text });
-const signed = await sign({ privateKeys, message });
+const signed = await sign({ signingKeys: privateKeys, message });
 console.log(signed); // String
 ```
 
@@ -294,7 +335,7 @@ v4:
 ```js
 import * as openpgp from 'openpgp';
 const message = openpgp.message.fromText(text);
-const signed = await openpgp.sign({ privateKeys, message, armor: false });
+const signed = await openpgp.sign({ privateKeys: privateKeys, message, armor: false });
 console.log(signed.message.packets.write()); // Uint8Array
 ```
 
@@ -303,7 +344,7 @@ v5:
 ```js
 import { createMessage, sign } from 'openpgp';
 const message = await createMessage({ text });
-const signed = await sign({ privateKeys, message, armor: false });
+const signed = await sign({ signingKeys: privateKeys, message, armor: false });
 console.log(signed); // Uint8Array
 ```
 
@@ -314,7 +355,7 @@ v4:
 ```js
 import * as openpgp from 'openpgp';
 const message = openpgp.cleartext.fromText(text);
-const signed = await openpgp.sign({ privateKeys, message, detached: true });
+const signed = await openpgp.sign({ privateKeys: privateKeys, message, detached: true });
 console.log(signed.signature); // String
 ```
 
@@ -323,7 +364,7 @@ v5:
 ```js
 import { createMessage, sign } from 'openpgp';
 const message = await createMessage({ text: util.removeTrailingSpaces(text) });
-const signed = await sign({ privateKeys, message, detached: true });
+const signed = await sign({ signingKeys: privateKeys, message, detached: true });
 console.log(signed); // String
 ```
 
@@ -334,7 +375,7 @@ v4:
 ```js
 import * as openpgp from 'openpgp';
 const message = openpgp.message.fromText(text);
-const signed = await openpgp.sign({ privateKeys, message, detached: true, armor: false });
+const signed = await openpgp.sign({ privateKeys: privateKeys, message, detached: true, armor: false });
 console.log(signed.signature.packets.write()); // Uint8Array
 ```
 
@@ -343,7 +384,7 @@ v5:
 ```js
 import { createMessage, sign } from 'openpgp';
 const message = await createMessage({ text });
-const signed = await sign({ privateKeys, message, detached: true, armor: false });
+const signed = await sign({ signingKeys: privateKeys, message, detached: true, armor: false });
 console.log(signed); // Uint8Array
 ```
 
@@ -354,7 +395,7 @@ v4:
 ```js
 import * as openpgp from 'openpgp';
 const message = await openpgp.message.readArmored(armor);
-const verified = await openpgp.verify({ publicKeys, message });
+const verified = await openpgp.verify({ publicKeys: publicKeys, message });
 console.log(openpgp.util.nativeEOL(openpgp.util.decode_utf8(verified.data))); // String
 console.log(verified.signatures); // Array
 ```
@@ -364,7 +405,7 @@ v5:
 ```js
 import { readMessage, verify } from 'openpgp';
 const message = await readMessage({ armoredMessage });
-const verified = await verify({ publicKeys, message });
+const verified = await verify({ verificationKeys: publicKeys, message });
 console.log(verified.data); // String
 console.log(verified.signatures); // Array
 ```
@@ -376,7 +417,7 @@ v4:
 ```js
 import * as openpgp from 'openpgp';
 const message = await openpgp.message.read(binary);
-const verified = await openpgp.verify({ publicKeys, message });
+const verified = await openpgp.verify({ publicKeys: publicKeys, message });
 console.log(verified.data); // Uint8Array
 console.log(verified.signatures); // Array
 ```
@@ -386,7 +427,7 @@ v5:
 ```js
 import { readMessage, verify } from 'openpgp';
 const message = await readMessage({ binaryMessage });
-const verified = await verify({ publicKeys, message, format: 'binary' });
+const verified = await verify({ verificationKeys: publicKeys, message, format: 'binary' });
 console.log(verified.data); // Uint8Array
 console.log(verified.signatures); // Array
 ```
@@ -397,7 +438,7 @@ v4:
 
 ```js
 import * as openpgp from 'openpgp';
-const encrypted = await openpgp.encryptSessionKey({ publicKeys, data, algorithm });
+const encrypted = await openpgp.encryptSessionKey({ publicKeys: publicKeys, data, algorithm });
 console.log(encrypted.message.armor()); // String
 ```
 
@@ -405,7 +446,7 @@ v5:
 
 ```js
 import { encryptSessionKey } from 'openpgp';
-const encrypted = await encryptSessionKey({ publicKeys, data, algorithm });
+const encrypted = await encryptSessionKey({ encryptionKeys: publicKeys, data, algorithm });
 console.log(encrypted); // String
 ```
 
@@ -415,7 +456,7 @@ v4:
 
 ```js
 import * as openpgp from 'openpgp';
-const encrypted = await openpgp.encryptSessionKey({ publicKeys, data, algorithm });
+const encrypted = await openpgp.encryptSessionKey({ publicKeys: publicKeys, data, algorithm });
 console.log(encrypted.message.packets.write()); // Uint8Array
 ```
 
@@ -423,7 +464,7 @@ v5:
 
 ```js
 import { encryptSessionKey } from 'openpgp';
-const encrypted = await encryptSessionKey({ publicKeys, data, algorithm, armor: false });
+const encrypted = await encryptSessionKey({ encryptionKeys: publicKeys, data, algorithm, armor: false });
 console.log(encrypted); // Uint8Array
 ```
 
@@ -435,7 +476,7 @@ v4:
 import * as openpgp from 'openpgp';
 const data = fs.createReadStream(filename, { encoding: 'utf8' });
 const message = openpgp.message.fromText(data);
-const encrypted = await openpgp.encrypt({ publicKeys, message });
+const encrypted = await openpgp.encrypt({ publicKeys: publicKeys, message });
 encrypted.data.on('data', chunk => {
   console.log(openpgp.util.Uint8Array_to_str(chunk)); // String
 });
@@ -447,7 +488,7 @@ v5:
 import { createMessage, encrypt } from 'openpgp';
 const data = fs.createReadStream(filename, { encoding: 'utf8' });
 const message = await createMessage({ text: data });
-const encrypted = await encrypt({ publicKeys, message });
+const encrypted = await encrypt({ encryptionKeys: publicKeys, message });
 encrypted.on('data', chunk => {
   console.log(chunk); // String
 });
@@ -461,7 +502,7 @@ v4:
 import * as openpgp from 'openpgp';
 const data = fs.createReadStream(filename);
 const message = openpgp.message.fromBinary(data);
-const encrypted = await openpgp.encrypt({ publicKeys, message, armor: false });
+const encrypted = await openpgp.encrypt({ publicKeys: publicKeys, message, armor: false });
 openpgp.stream.webToNode(encrypted.message.packets.write()).pipe(targetStream);
 ```
 
@@ -471,6 +512,6 @@ v5:
 import { createMessage, encrypt } from 'openpgp';
 const data = fs.createReadStream(filename);
 const message = await createMessage({ binary: data });
-const encrypted = await encrypt({ publicKeys, message, armor: false });
+const encrypted = await encrypt({ encryptionKeys: publicKeys, message, armor: false });
 encrypted.pipe(targetStream);
 ```
