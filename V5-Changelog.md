@@ -1,16 +1,43 @@
 ## Security improvements
 
-- Generate ECC keys by default ([#1065](https://github.com/openpgpjs/openpgpjs/pull/1065))
-- RSA keys can still be generated with the new `type` parameter of `generateKey`: ([#1179](https://github.com/openpgpjs/openpgpjs/pull/1179))
-  ```js
-  const { key } = await openpgp.generateKey({
-    userIDs: [{ name: 'Test', email: 'test@email' }],
-    type: 'rsa'
-  });
-  ```
-- Newly generated RSA keys are now 4096-bits by default
-- Remove SHA-1 from default preferred hash algorithms ([#1067](https://github.com/openpgpjs/openpgpjs/pull/1067))
-- Remove 3DES and CAST5 from default preferred symmetric algorithms ([#1068](https://github.com/openpgpjs/openpgpjs/pull/1068))
+- Improve the security of newly generated keys:
+  - Generate ECC keys by default ([#1065](https://github.com/openpgpjs/openpgpjs/pull/1065))
+  - RSA keys can still be generated with the new `type` parameter of `generateKey`: ([#1179](https://github.com/openpgpjs/openpgpjs/pull/1179))
+    ```js
+    import { generateKey } from 'openpgp';
+    const { key } = await generateKey({
+      userIDs: [{ name: 'Test', email: 'test@email' }],
+      type: 'rsa'
+    });
+    ```
+  - Newly generated RSA keys are now 4096-bits by default
+  - Remove SHA-1 from the default preferred hash algorithms ([#1067](https://github.com/openpgpjs/openpgpjs/pull/1067))
+  - Remove 3DES and CAST5 from the default preferred symmetric algorithms ([#1068](https://github.com/openpgpjs/openpgpjs/pull/1068))
+- Reject certain insecure keys by default:
+  - Add `config.rejectPublicKeyAlgorithms`, and default to disallowing the use of ElGamal and DSA for encrypting new messages and signing and verifying signatures, respectively ([#1264](https://github.com/openpgpjs/openpgpjs/pull/1264))
+  - Reject RSA keys with fewer than `config.minRsaBits` bits (defaulting to 2048) when encrypting new messages and signing and verifying signatures, not just on key generation ([#1264](https://github.com/openpgpjs/openpgpjs/pull/1264))
+  - If you want to make an exception for a certain key or algorithm, rather than adjusting the global `openpgp.config`, you can now pass a `config` to a single function call, perhaps after warning the user / confirming that they want to allow this; for example:
+    ```js
+    import { createMessage, encrypt } from 'openpgp';
+    const message = await createMessage('Hello world!');
+    try {
+      await encrypt({
+        message,
+        encryptionKeys: publicKeys
+      });
+    } catch (err) {
+      if (err.message.includes('...') && confirm('Warning: keys are insecure. Use anyway?')) {
+        await encrypt({
+          message,
+          encryptionKeys: publicKeys,
+          config: { minRsaBits: 1024, rejectPublicKeyAlgorithms: new Set() }
+        });
+      } else {
+        throw err;
+      }
+    }
+    ```
+    Of course, if at all possible, it's better to (ask users to) generate new keys, instead.
 - … and a few smaller [configuration changes](#configuration-changes)
 
 ## Library size reductions
