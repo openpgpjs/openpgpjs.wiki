@@ -247,7 +247,7 @@ v5:
 ```js
 import { createMessage, encrypt } from 'openpgp';
 const message = await createMessage({ binary: data });
-const encrypted = await encrypt({ encryptionKeys: publicKeys, signingKeys: privateKeys, message, armor: false });
+const encrypted = await encrypt({ encryptionKeys: publicKeys, signingKeys: privateKeys, message, format: 'binary' });
 console.log(encrypted); // Uint8Array
 ```
 
@@ -266,13 +266,11 @@ v5:
 ```js
 import { encrypt, readMessage } from 'openpgp';
 import stream from 'web-stream-tools';
-const encrypted = await encrypt({ encryptionKeys: publicKeys, signingKeys: privateKeys, message, armor: false });
-const message = await readMessage({ binaryMessage: encrypted });
-message.packets.push(...await stream.readToEnd(message.packets.stream, _ => _)); // Optional, if you want to inspect trailing packets (usually not necessary)
-console.log(message.packets); // Array
+const encrypted = await encrypt({ encryptionKeys: publicKeys, signingKeys: privateKeys, message, format: 'object' });
+console.log(encrypted.packets); // Array
 ```
 
-##### Decrypt and verify text message (armored)
+##### Decrypt and verify text message (armored input)
 
 v4:
 
@@ -294,7 +292,7 @@ console.log(decrypted.data); // String
 console.log(await decrypted.signatures[0].verified); // Boolean
 ```
 
-##### Decrypt and verify binary message (unarmored)
+##### Decrypt and verify binary message (binary input)
 
 v4:
 
@@ -335,7 +333,7 @@ import { decrypt } from 'openpgp';
 const decrypted = await decrypt({ decryptionKeys: privateKeys, verificationKeys: publicKeys, message, expectSigned: true });
 ```
 
-##### Sign cleartext message (armored)
+##### Sign cleartext message (armored output)
 
 v4:
 
@@ -355,7 +353,7 @@ const signed = await sign({ signingKeys: privateKeys, message });
 console.log(signed); // String
 ```
 
-##### Sign text message (unarmored)
+##### Sign text message (binary output)
 
 v4:
 
@@ -371,11 +369,11 @@ v5:
 ```js
 import { createMessage, sign } from 'openpgp';
 const message = await createMessage({ text });
-const signed = await sign({ signingKeys: privateKeys, message, armor: false });
+const signed = await sign({ signingKeys: privateKeys, message, format: 'binary' });
 console.log(signed); // Uint8Array
 ```
 
-##### Detached-sign cleartext message (armored)
+##### Detached-sign cleartext message (armored output)
 
 v4:
 
@@ -395,7 +393,7 @@ const signed = await sign({ signingKeys: privateKeys, message, detached: true })
 console.log(signed); // String
 ```
 
-##### Detached-sign binary message (unarmored)
+##### Detached-sign binary message (binary output)
 
 v4:
 
@@ -411,11 +409,11 @@ v5:
 ```js
 import { createMessage, sign } from 'openpgp';
 const message = await createMessage({ text });
-const signed = await sign({ signingKeys: privateKeys, message, detached: true, armor: false });
+const signed = await sign({ signingKeys: privateKeys, message, detached: true, format: 'binary' });
 console.log(signed); // Uint8Array
 ```
 
-##### Verify signed text message (armored)
+##### Verify signed text message (armored input)
 
 v4:
 
@@ -437,7 +435,7 @@ console.log(verified.data); // String
 console.log(verified.signatures); // Array
 ```
 
-##### Verify signed binary message (unarmored)
+##### Verify signed binary message (binary input)
 
 v4:
 
@@ -459,7 +457,7 @@ console.log(verified.data); // Uint8Array
 console.log(verified.signatures); // Array
 ```
 
-##### Encrypt session keys (armored)
+##### Encrypt session keys (armored output)
 
 v4:
 
@@ -477,7 +475,7 @@ const encrypted = await encryptSessionKey({ encryptionKeys: publicKeys, data, al
 console.log(encrypted); // String
 ```
 
-##### Encrypt session keys (unarmored)
+##### Encrypt session keys (binary output)
 
 v4:
 
@@ -491,11 +489,11 @@ v5:
 
 ```js
 import { encryptSessionKey } from 'openpgp';
-const encrypted = await encryptSessionKey({ encryptionKeys: publicKeys, data, algorithm, armor: false });
+const encrypted = await encryptSessionKey({ encryptionKeys: publicKeys, data, algorithm, format: 'binary' });
 console.log(encrypted); // Uint8Array
 ```
 
-##### Streaming-encrypt text message on Node.js (armored)
+##### Streaming-encrypt text message on Node.js (armored output)
 
 v4:
 
@@ -521,7 +519,7 @@ encrypted.on('data', chunk => {
 });
 ```
 
-##### Streaming-encrypt binary message on Node.js (unarmored)
+##### Streaming-encrypt binary message on Node.js (binary output)
 
 v4:
 
@@ -539,6 +537,6 @@ v5:
 import { createMessage, encrypt } from 'openpgp';
 const data = fs.createReadStream(filename);
 const message = await createMessage({ binary: data });
-const encrypted = await encrypt({ encryptionKeys: publicKeys, message, armor: false });
+const encrypted = await encrypt({ encryptionKeys: publicKeys, message, format: 'binary' });
 encrypted.pipe(targetStream);
 ```
