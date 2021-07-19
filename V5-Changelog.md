@@ -5,7 +5,7 @@
   - RSA keys can still be generated with the new `type` parameter of `generateKey`: ([#1179](https://github.com/openpgpjs/openpgpjs/pull/1179))
     ```js
     import { generateKey } from 'openpgp';
-    const { key } = await generateKey({
+    const { privateKey } = await generateKey({
       userIDs: [{ name: 'Test', email: 'test@email' }],
       type: 'rsa'
     });
@@ -15,7 +15,7 @@
   - Remove 3DES and CAST5 from the default preferred symmetric algorithms ([#1068](https://github.com/openpgpjs/openpgpjs/pull/1068))
 - Reject certain insecure keys by default:
   - Add `config.rejectPublicKeyAlgorithms`, and default to disallowing the use of ElGamal and DSA for encrypting new messages and signing and verifying signatures, respectively ([#1264](https://github.com/openpgpjs/openpgpjs/pull/1264))
-  - Reject RSA keys with fewer than `config.minRsaBits` bits (defaulting to 2048) when encrypting new messages and signing and verifying signatures, not just on key generation ([#1264](https://github.com/openpgpjs/openpgpjs/pull/1264))
+  - Reject RSA keys with fewer than `config.minRSABits` bits (defaulting to 2048) when encrypting new messages and signing and verifying signatures, not just on key generation ([#1264](https://github.com/openpgpjs/openpgpjs/pull/1264))
   - If you want to make an exception for a certain key or algorithm, rather than adjusting the global `openpgp.config`, you can now pass a `config` to a single function call, perhaps after warning the user / confirming that they want to allow this; for example:
     ```js
     import { createMessage, encrypt } from 'openpgp';
@@ -30,7 +30,7 @@
         await encrypt({
           message,
           encryptionKeys: publicKeys,
-          config: { minRsaBits: 1024, rejectPublicKeyAlgorithms: new Set() }
+          config: { minRSABits: 1024, rejectPublicKeyAlgorithms: new Set() }
         });
       } else {
         throw err;
@@ -85,6 +85,9 @@
 - Replace `openpgp.message.fromText/fromBinary` with `await openpgp.createMessage`, and `openpgp.cleartext.fromText` with `await openpgp.createCleartextMessage`
   - `openpgp.createMessage` now takes an options object (either `{ text }` or `{ binary }`) and returns a `Promise<Message>`
   - `openpgp.createCleartextMessage` now takes an options object (`{ text }`) and returns a `Promise<CleartextMessage>`
+- In `openpgp.generateKey`, `reformatKey`, `revokeKey`, return a simplified "keypair" object containing `privateKey, publicKey` and without `key, privateKeyArmored, publicKeyArmored`:
+  - These functions now take the option `format: 'armored'|'object'|'binary'` to determine the format of `privateKey, privateKey`
+  - If no `format` value is specified, `privateKey, publicKey` are armored, not objects
 - In `openpgp.encrypt`, `sign`, `encryptSessionKey`, `encryptKey` and `decryptKey`, return the result directly without wrapping it in a "results" object
 - In all top-level functions, rename `public/privateKeys` to `encryption/decryption/signing/verificationKeys` depending on their use
   - In `openpgp.encrypt`, `encryptSessionKey`, and `generateSessionKey` (see below), `publicKeys` is now called `encryptionKeys`
@@ -96,6 +99,10 @@
 - Add a new `openpgp.generateSessionKey` function
 - Remove the `returnSessionKey` option of `openpgp.encrypt`. You can separately call `openpgp.generateSessionKey({ encryptionKeys: publicKeys })` instead and call `openpgp.encrypt({ sessionKey })` with the result.
 - Remove the `streaming` option of `openpgp.encrypt`, `decrypt`, `sign` and `verify`. These functions now only use streaming when a [`ReadableStream`](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream) or [Node.js `Readable` stream](https://nodejs.org/api/stream.html#stream_class_stream_readable) is passed.
+- Replace the `armor` option in `openpgp.encrypt` and `sign` with a `format` option accepting the values `'armored'` (default), `'binary'` or `'object'`:
+  - `format: 'armored'` is equivalent to `armor: true`
+  - `format: 'object'` is equivalent to `armor: false`
+  - `format: 'binary'` returns the message serialized as a Uint8Array (this was not supported before)
 - Add an `expectSigned` option to `openpgp.encrypt` and `verify`, which causes these functions to throw if there was no valid signature in the message.
 - Throughout the API, `userId` has been changed to `userID`, and `keyId` has been changed to `keyID`. This affects the `userIDs` option of `openpgp.generateKey`, the `fromUserIDs` and `toUserIDs` options of `openpgp.encrypt` and `decrypt`, `Key.prototype.getKeyID` and `getKeyIDs`, `Message.prototype.getEncryptionKeyID` and `getSigningKeyID`, etc.
 - Rename all `openpgp.enum.*.value_names` to camelCase `openpgp.enum.*.valueNames` ([#1093](https://github.com/openpgpjs/openpgpjs/pull/1093))
@@ -112,7 +119,7 @@
   - This can be helpful when you want to change the configuration for a single function call, rather than all OpenPGP.js function cals
   - For example, you can now generate a single V5 key as follows:
     ```js
-    const { key } = await openpgp.generateKey({
+    const { PrivateKey } = await openpgp.generateKey({
       userIDs: [{ name: 'Test', email: 'test@email' }],
       config: { v5Keys: true }
     });
