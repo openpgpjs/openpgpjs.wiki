@@ -211,7 +211,7 @@ const privateKey = await readPrivateKey({ armoredKey }); // Or `readKey` - `read
 const decryptedPrivateKey = await decryptKey({ privateKey, passphrase });
 ```
 
-##### Encrypt and sign text message (armored)
+##### Encrypt and sign text message (armored output)
 
 v4:
 
@@ -231,7 +231,7 @@ const encrypted = await encrypt({ encryptionKeys: publicKeys, signingKeys: priva
 console.log(encrypted); // String
 ```
 
-##### Encrypt and sign binary message (unarmored)
+##### Encrypt and sign binary message (binary output)
 
 v4:
 
