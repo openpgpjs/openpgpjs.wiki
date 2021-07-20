@@ -82,12 +82,14 @@
   - `openpgp.readMessage` now takes an options object (either `{ armoredMessage }` or `{ binaryMessage }`)
   - `openpgp.readSignature` now takes an options object (either `{ armoredSignature }` or `{ binarySignature }`)
   - `openpgp.readCleartextMessage` now takes an options object (`{ cleartextMessage }`)
-- Replace `openpgp.message.fromText/fromBinary` with `await openpgp.createMessage`, and `openpgp.cleartext.fromText` with `await openpgp.createCleartextMessage`
-  - `openpgp.createMessage` now takes an options object (either `{ text }` or `{ binary }`) and returns a `Promise<Message>`
-  - `openpgp.createCleartextMessage` now takes an options object (`{ text }`) and returns a `Promise<CleartextMessage>`
-- In `openpgp.generateKey`, `reformatKey`, `revokeKey`, return a simplified "keypair" object containing `privateKey, publicKey` and without `key, privateKeyArmored, publicKeyArmored`:
-  - These functions now take the option `format: 'armored'|'object'|'binary'` to determine the format of `privateKey, privateKey`
-  - If no `format` value is specified, `privateKey, publicKey` are armored, not objects
+- Replace `openpgp.message.fromText/fromBinary` with `openpgp.createMessage`, and `openpgp.cleartext.fromText` with `openpgp.createCleartextMessage`
+  - `openpgp.createMessage` now takes an options object (either `{ text }` or `{ binary }`)
+  - `openpgp.createCleartextMessage` now takes an options object (`{ text }`)
+  - Both of these functions are now `async`, and need to be `await`ed, like all the other top-level functions
+- In `openpgp.generateKey`, `reformatKey`, and `revokeKey`, return a simplified "key pair" object:
+  - The returned object now contains `privateKey` and `publicKey` properties, and no longer contains `key`, `privateKeyArmored`, and `publicKeyArmored`
+  - These functions now take the option `format: 'armored' | 'binary' | 'object'` to determine the format of `privateKey` and `privateKey` (defaulting to `'armored'`)
+  - The object returned from `generateKey` and `reformatKey` still contains a `revocationCertificate` property, which is not affected by the `format` option
 - In `openpgp.encrypt`, `sign`, `encryptSessionKey`, `encryptKey` and `decryptKey`, return the result directly without wrapping it in a "results" object
 - In all top-level functions, rename `public/privateKeys` to `encryption/decryption/signing/verificationKeys` depending on their use
   - In `openpgp.encrypt`, `encryptSessionKey`, and `generateSessionKey` (see below), `publicKeys` is now called `encryptionKeys`
@@ -119,7 +121,7 @@
   - This can be helpful when you want to change the configuration for a single function call, rather than all OpenPGP.js function cals
   - For example, you can now generate a single V5 key as follows:
     ```js
-    const { PrivateKey } = await openpgp.generateKey({
+    const { privateKey } = await openpgp.generateKey({
       userIDs: [{ name: 'Test', email: 'test@email' }],
       config: { v5Keys: true }
     });
@@ -272,7 +274,6 @@ v5:
 
 ```js
 import { encrypt, readMessage } from 'openpgp';
-import stream from 'web-stream-tools';
 const encrypted = await encrypt({ encryptionKeys: publicKeys, signingKeys: privateKeys, message, format: 'object' });
 console.log(encrypted.packets); // Array
 ```
