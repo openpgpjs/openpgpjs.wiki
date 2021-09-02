@@ -154,6 +154,38 @@
 
 ## Examples
 
+##### Generate an armored key pair
+
+v4:
+
+```js
+import * as openpgp from 'openpgp';
+const { privateKeyArmored, publicKeyArmored, revocationCertificate } = await openpgp.generateKey({ userIds: [{ name: 'Test', email: 'test@email' }] });
+```
+
+v5:
+
+```js
+import { generateKey } from 'openpgp';
+const { privateKey, publicKey, revocationCertificate } = await generateKey({ userIDs: [{ name: 'Test', email: 'test@email' }] });
+```
+
+##### Generate a private key object
+
+v4:
+
+```js
+import * as openpgp from 'openpgp';
+const { key } = await generateKey({ userIds: [{ name: 'Test', email: 'test@email' }] });
+```
+
+v5:
+
+```js
+import { generateKey } from 'openpgp';
+const { privateKey } = await generateKey({ userIDs: [{ name: 'Test', email: 'test@email' }], format: 'object' });
+```
+
 ##### Parse a public key (armored)
 
 v4:
@@ -247,7 +279,7 @@ v4:
 ```js
 import * as openpgp from 'openpgp';
 const message = openpgp.message.fromBinary(data);
-const encrypted = await openpgp.encrypt({ publicKeys: publicKeys, privateKeys: privateKeys, message, armor: false });
+const encrypted = await openpgp.encrypt({ publicKeys: publicKeys, privateKeys: privateKeys, message, format: 'binary' });
 console.log(encrypted.message.packets.write()); // Uint8Array
 ```
 
