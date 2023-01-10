@@ -45,7 +45,7 @@
 - `openpgp.HKP` has been moved to a separate package: [openpgpjs/hkp-client](https://github.com/openpgpjs/hkp-client)
 - `openpgp.WKD` has been moved to a separate package: [openpgpjs/wkd-client](https://github.com/openpgpjs/wkd-client)
 - `openpgp.Keyring` and `LocalStore` have been removed, because keyring handling and storage should be handled in the application, as localStorage may not meet the durability requirements of the application.
-- The built-in Web Worker and `openpgp.createWorker` have been removed (for the rationale, please see [#1072](https://github.com/openpgpjs/openpgpjs/pull/1072))
+- The built-in Web Worker and `openpgp.createWorker` have been removed (for the rationale, please see [#964](https://github.com/openpgpjs/openpgpjs/issues/964))
 - The "lightweight build" has been greatly reduced in size. The lightweight build loads certain dependencies on demand only when needed:
   - The [indutny/elliptic](https://github.com/openpgpjs/elliptic) library is loaded only when using or generating an ECC key with a brainpool or secp256k1 curve (or the NIST curves if Web Crypto is not supported). When using Curve25519/Ed25519, "elliptic" is never loaded.
   - The [indutny/bn.js](https://github.com/indutny/bn.js) library is only loaded when the native `BigInt` API is not supported (see [caniuse.com/bigint](https://caniuse.com/bigint)), and/or when the elliptic library is loaded (as it depends on bn.js).
