@@ -2,10 +2,14 @@
 
 ## Table of Contents
 
+ * <a href="#visual-overview">Visual Overview</a>
  * <a href="#functionalities">Functionalities</a>
  * <a href="#impl-js">Other JavaScript OpenPGP Implementation</a>
  * <a href="#impl-other">Other OpenSource OpenPGP Implementation</a>
  * <a href="#related-projects">Other Related Projects</a>
+
+## Visual Overview
+![Visual Overview](https://raw.githubusercontent.com/openpgpjs/openpgpjs.org/main/images/overview.png)
 
 ## <a name="impl-js" />Other JavaScript OpenPGP Implementation
 
