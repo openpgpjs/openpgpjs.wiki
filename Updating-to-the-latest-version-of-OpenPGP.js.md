@@ -8,6 +8,6 @@ wip
 
 ## From v4
 
-For starters, we suggest following this guide to update your code to v5: https://github.com/openpgpjs/openpgpjs/wiki/V5-Changelog .
+For starters, we suggest reading [this page](https://github.com/openpgpjs/openpgpjs/wiki/V5-Changelog#high-level-api-changes) to update your code to v5 .
 
-From there, only a handful of changes should be required to update to v6 syntax: please refer to ... .
+From there, only a handful of changes should be required to update to v6 syntax: please refer to [the section above](https://github.com/openpgpjs/openpgpjs/wiki/Updating-to-the-latest-version-of-OpenPGP.js#from-v5) .
