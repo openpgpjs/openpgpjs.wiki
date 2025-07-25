@@ -1,6 +1,7 @@
 # OpenPGP.JS
 
-## Abstract
+[OpenPGP.js](https://openpgpjs.org/) is a JavaScript implementation of the OpenPGP protocol. It implements [RFC 9580](https://datatracker.ietf.org/doc/rfc9580/) (superseding [RFC 4880](https://tools.ietf.org/html/rfc4880) and [RFC 4880bis](https://tools.ietf.org/html/draft-ietf-openpgp-rfc4880bis-10)).
 
-This project aims to provide an Open Source OpenPGP library in JavaScript so it can be used on virtually every device. Instead of other plugins that are aimed at using e.g. NPAPI (meaning they are intended to run native code), OpenPGP.js is meant to bypass this requirement (people will not have to install gpg on their machines in order to use the software).
-The idea is to implement all the needed OpenPGP functionality in a JavaScript library and to reuse it in other projects. It should allow you to sign, encrypt, decrypt, and verify any kind of text - in particular e-mails - as well as managing keys.
+For technical info about the library and its usage, please refer to the [README](https://github.com/openpgpjs/openpgpjs/blob/main/README.md).
+
+For API documentation, contact details, and other resources, please visit [openpgpjs.org](https://openpgpjs.org/) .
