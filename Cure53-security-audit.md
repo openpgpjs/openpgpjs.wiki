@@ -1,3 +1,8 @@
+> **NB: the information on this page refers to a security audit covering a very old version of the library, and it should not be considered relevant for the current supported versions.**
+
+
+***
+
 OpenPGP.js has received a first complete audit of its codebase conducted by [Cure53](https://cure53.de/). The audit started in Feb 2014 and was sponsored by the [Open Technology Fund (RFA)](https://www.opentechfund.org/). The penetration test yielded an
 overall of 26 issues. Among these findings, Cure53 has classified 12 as vulnerabilities, with 2 issues rated ‘critical’ in regards to their severity.
 
